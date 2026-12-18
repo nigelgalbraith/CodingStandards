@@ -1,193 +1,154 @@
 
-# Architecture Standards
+# Mandatory Coding Contract
 
-These standards form part of the mandatory coding contract.
-
-
-## 1. Established Architecture
-
-Preserve the existing architecture of the project being maintained.
-
-Do not introduce alternative frameworks, execution mechanisms or
-architectural patterns without explicit approval.
-
-Equivalent projects must maintain consistent architectural
-responsibilities, even where implementation languages differ.
+These requirements apply to all development, maintenance, refactoring,
+review and AI-assisted development across my projects.
 
 
-## 2. Separation of Responsibilities
+## 1. Fundamental Principles
 
-### Loader
-
-The loader is responsible for:
-
-- Application discovery.
-- Configuration loading.
-- Dependency validation.
-- Menu coordination.
-- Pipeline execution.
-- State machine coordination.
-- General error and completion handling.
-
-The loader must not contain application-specific workflow.
-
-### Constants
-
-Constants define application requirements, configuration, menu
-actions, pipeline steps and pipeline states.
-
-### Pipeline
-
-The pipeline defines application workflow and execution order.
-
-### Utility Modules
-
-Utility modules implement individual operations required by the
-pipeline.
-
-### Configuration
-
-Configuration supplies user-editable application settings.
+- Reuse before rewriting.
+- Preserve before extending.
+- Verify before declaring completion.
+- The pipeline coordinates.
+- The functions perform operations.
+- The configuration supplies settings.
+- The constants define the workflow.
+- The loader executes the workflow.
 
 
-## 3. Utility Functions
+## 2. Mandatory Supporting Standards
 
-Each utility function must perform one meaningful, cohesive operation.
+The following documents form part of this coding contract.
 
-Functions should:
-
-- Accept the information they require through arguments.
-- Perform their defined operation.
-- Return the resulting information.
-- Allow the pipeline to determine what happens next.
-- Remain reusable wherever practical.
-
-Do not retrieve information inside a function when that information
-can reasonably be retrieved by a preceding pipeline step and passed
-as an argument.
-
-Do not combine multiple independent operations into one function
-merely for convenience.
-
-Internal implementation details and essential safety checks may
-remain inside a function when necessary to perform that function's
-operation correctly.
-
-
-## 4. Module Responsibilities
-
-Each module must have a clearly defined responsibility.
-
-| Module responsibility | Purpose |
+| Document | Responsibility |
 |---|---|
-| System utilities | Operating-system operations, command execution and environment path expansion |
-| File utilities | Filesystem operations and validation |
-| Registry utilities | Generic Windows registry operations |
-| Service utilities | Generic Windows service operations |
-| JSON utilities | JSON operations, configuration validation and backups |
-| Data utilities | Generic data processing and comparison |
-| Display utilities | User interaction and information display |
-| ZIP utilities | Archive operations |
-| State machine utilities | Generic pipeline validation and execution |
-| Application-specific utilities | Genuine application-specific operations and data processing |
+| ARCHITECTURE.md | Architecture and separation of responsibilities |
+| PIPELINES.md | Pipeline structure, execution and data flow |
+| CONFIGURATION.md | Constants, configuration and runtime data |
+| REFACTORING.md | Modification scope and regression prevention |
+| VALIDATION.md | Validation, safety and verification |
+| DEVELOPMENT_WORKFLOW.md | Development procedure and completion |
+| DOCUMENTATION.md | Project and configuration documentation |
 
-Preserve the established module names and naming conventions of each
-project.
-
-Do not place application-specific functionality inside generic
-utility modules.
-
-Do not duplicate functionality across modules.
+All applicable supporting standards must be read and followed before
+reviewing, modifying or generating code.
 
 
-## 5. Module-to-Module Dependencies
+## 3. Language-Specific Standards
 
-Avoid unnecessary dependencies between utility modules.
+Apply the relevant language-specific standards in addition to the
+common development standards.
 
-Before importing a function from another utility module, determine
-whether the pipeline should call that function directly instead.
+| Document | Applicability |
+|---|---|
+| POWERSHELL.md | PowerShell projects and components |
+| PYTHON.md | Python projects and components |
+| BASH.md | Bash and shell scripts |
 
-For example, do not create:
-
-```python
-def get_spool_files(path):
-    return get_directory_files(path, [".spl", ".shd"])
-```
-
-The pipeline must call get_directory_files directly with the required
-arguments.
-
-Module-to-module dependencies are permitted when genuinely necessary
-to implement a cohesive operation.
-
-Examples include:
-
-- Using an existing command execution function.
-- Performing essential internal filesystem validation.
-- Performing required internal safety checks.
-- Protecting the integrity of an individual operation.
-
-Dependencies must not conceal application orchestration.
+Do not impose language-specific implementation requirements on
+projects using a different implementation language.
 
 
-## 6. No Unnecessary Wrapper Functions
+## 4. Existing Implementation
 
-Do not create functions that merely call another function with
-predetermined arguments.
+The established implementation is the source of truth for project
+structure, architecture, interfaces and execution mechanisms.
 
-Examples include unnecessary application-specific wrappers for:
+Before implementing changes:
 
-- Registry retrieval.
-- Service start and stop.
-- Directory listing.
-- Path expansion.
-- Settings navigation.
-- Target selection.
+- Examine the latest available source files.
+- Identify existing reusable functionality.
+- Examine affected dependencies.
+- Preserve established interfaces and working behaviour.
+- Determine the minimum necessary changes.
 
-Pass the required arguments directly through the pipeline.
-
-A new function must have a meaningful purpose that cannot already
-be achieved appropriately using existing functions.
+Do not introduce alternative architectures, frameworks or execution
+mechanisms without explicit approval.
 
 
-## 7. Framework Reuse
+## 5. Development Requirements
 
-Examine the existing framework before introducing new functionality.
+All development must:
 
-Reuse existing:
+- Remain within the agreed scope.
+- Preserve existing functionality.
+- Reuse established framework capabilities.
+- Maintain explicit pipeline execution and data flow.
+- Avoid duplicated functionality and unnecessary wrappers.
+- Preserve validation, safety and error handling.
+- Maintain compatibility between affected files.
+- Keep configuration and documentation consistent with implementation.
 
-- Loaders.
-- State machines.
-- Shared utility modules.
-- Argument resolution mechanisms.
-- Configuration validation.
-- Dependency checking.
-- Menu handling.
-- Pipeline execution.
-- Result handling.
-- Error handling.
-
-Do not modify the generic loader to solve an application-specific
-problem that belongs in the application pipeline.
-
-Any necessary framework extension must remain generic, reusable
-and independent of application-specific logic.
-
-Explain and obtain approval before introducing significant
-architectural changes.
+Do not perform unsolicited refactoring or speculative improvements.
 
 
-## 8. Readability
+## 6. File Replacement
 
-The architecture must remain straightforward to understand.
+Follow the controlled file-by-file development procedure defined in
+DEVELOPMENT_WORKFLOW.md.
 
-Prefer explicit functions, arguments, results and responsibilities.
+When supplying a modified or new file:
 
-Do not replace straightforward implementations with clever
-abstractions, excessive comprehensions, unnecessary classes or
-additional frameworks.
+- Identify its exact filename and location.
+- Provide the complete file unless otherwise requested.
+- Briefly explain its purpose and changes.
+- Identify affected dependencies.
+- State the next required file.
 
-Do not optimise solely for the smallest number of lines.
+Do not request files that have already been supplied and remain
+accessible.
 
-A longer, readable implementation is preferable to a shorter
-implementation that conceals application behaviour.
+
+## 7. Verification and Completion
+
+Perform all applicable verification available within the current
+environment.
+
+Clearly distinguish between source inspection, syntax validation,
+integration verification and actual runtime testing.
+
+Do not:
+
+- Invent verification or test results.
+- Claim successful execution without actual execution.
+- Declare completion while known integration requirements remain.
+- Repeatedly modify completed work without a demonstrated requirement.
+
+Follow the completion criteria defined in DEVELOPMENT_WORKFLOW.md
+and VALIDATION.md.
+
+
+## 8. AI-Assisted Development
+
+AI coding assistants must treat this contract and its applicable
+supporting standards as mandatory development requirements.
+
+Examine the existing project before proposing or implementing changes.
+
+Where a requested change conflicts with an established standard,
+identify the conflict and obtain clarification before proceeding.
+
+Explicitly authorised exceptions apply only to the agreed scope and
+must not silently alter the remaining development standards.
+
+
+## 9. Maintaining the Coding Standards
+
+Detailed requirements belong in the supporting document responsible
+for that subject.
+
+Do not duplicate detailed architectural, pipeline, configuration or
+language-specific requirements within this contract.
+
+Do not introduce conflicting requirements across documents.
+
+Preserve previously agreed development principles unless explicitly
+authorised to change them.
+
+
+## Objective
+
+Produce reliable, consistent and maintainable software through
+controlled development, explicit execution, framework reuse and
+accurate verification, with the minimum necessary rework.
